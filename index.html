@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BBlog | Sign Up</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6f8;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #0a66c2;
+    }
+
+    .parent {
+      background-color: #ffffff;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      border-radius: 12px;
+      padding: 25px 30px;
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    label {
+      align-self: flex-start;
+      margin-top: 10px;
+      font-weight: bold;
+      font-size: 14px;
+      color: #444;
+    }
+
+    .parent input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      background-color: #fff;
+      color: #333;
+      margin-top: 5px;
+      outline: none;
+      transition: 0.3s;
+      font-size: 14px;
+    }
+
+    .parent input:focus {
+      border-color: #0a66c2;
+      box-shadow: 0 0 6px rgba(10, 102, 194, 0.4);
+    }
+
+    .parent button {
+      background-color: #0a66c2;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      padding: 12px;
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      width: 100%;
+      transition: 0.3s;
+    }
+
+    .parent button:hover {
+      background-color: #084a8e;
+      transform: scale(1.02);
+    }
+
+    #output {
+      margin-top: 15px;
+      color: #d9534f;
+      font-weight: bold;
+      text-align: center;
+    }
+
+
+    /* Media Query */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 15px;
+      }
+
+      .parent {
+        padding: 20px;
+        width: 100%;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Sign Up</h1>
+  <div class="parent">
+    <label for="username">Username:</label>
+    <input type="text" id="username">
+    <label for="email">Email:</label>
+    <input type="email" id="email">
+    <label for="password">Password:</label>
+    <input type="password" id="password">
+    <label for="confirmpassword">Confirm password:</label>
+    <input type="password" id="confirmpassword">
+    <label for="checkbox">Agree to terms and conditions?</label>
+    <input type="checkbox" id="checkbox">
+    <button onclick="signUp()">Sign Up</button>
+  </div>
+
+  <p id="output"></p>
+
+
+</body>
+
+</html>
+<script>
+  let database = JSON.parse(localStorage.getItem('storedInfo')) || []
+
+  function signUp() {
+    let myUserName = username.value.trim()
+    let myEmail = email.value.trim()
+    let myPassword = password.value.trim()
+    let myConfirmPassword = confirmpassword.value.trim()
+
+    if (!myUserName || !myEmail || !myPassword || !myConfirmPassword) {
+      alert('All fields are mandatory')
+    } else if (!myEmail.includes('@')) {
+      alert('Please enter a valid email')
+    } else if (database.find((element) => element.email === myEmail)) {
+      alert('Account already exists')
+    } else if (myPassword.length < 8) {
+      alert('Password must be at least 8 characters')
+    } else if (myPassword !== myConfirmPassword) {
+      alert('Passwords must match')
+    } else {
+      let userObj = {
+        name: myUserName,
+        email: myEmail,
+        password: myPassword,
+        checkbox: checkbox.checked
+      }
+      database.push(userObj)
+      localStorage.setItem('storedInfo', JSON.stringify(database))
+      alert('Sign up successful')
+      window.location.href = "login.html"
+    }
+  }
+</script>
